@@ -1,3 +1,6 @@
+melhorias
+Projeto LeiloesTDSat - Funcionalidades de vendas (venderProduto, listarProdutosVendidos e vendasVIEW) concluídas na branch melhorias.
+
 # LeiloesTDSat
 
 ## Sobre o projeto
@@ -9,3 +12,4 @@ Sistema desktop desenvolvido em Java para o gerenciamento de produtos em um leil
 - MySQL Workbench 8.0
 - Driver JDBC MySQL (mysql-connector-java 8.0.21)
 - Git e GitHub
+- main

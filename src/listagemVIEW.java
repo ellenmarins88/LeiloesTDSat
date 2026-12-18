@@ -136,12 +136,28 @@ public class listagemVIEW extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnVenderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVenderActionPerformed
-        String id = id_produto_venda.getText();
-        
-        ProdutosDAO produtosdao = new ProdutosDAO();
-        
-        produtosdao.venderProduto(Integer.parseInt(id));
-        listarProdutos();
+        String id = id_produto_venda.getText().trim();
+
+        if (id.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(null, "Informe o ID do produto para vender!");
+            return;
+        }
+
+        try {
+            int idNumerico = Integer.parseInt(id);
+
+            ProdutosDAO produtosdao = new ProdutosDAO();
+            produtosdao.venderProduto(idNumerico);
+            listarProdutos();
+            id_produto_venda.setText("");
+
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(null,
+                "O campo ID do produto deve conter apenas números!",
+                "Erro de Validação",
+                javax.swing.JOptionPane.WARNING_MESSAGE);
+            id_produto_venda.requestFocus();
+          }    
     }//GEN-LAST:event_btnVenderActionPerformed
 
     private void btnVendasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVendasActionPerformed
